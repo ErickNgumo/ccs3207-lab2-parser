@@ -1,0 +1,4 @@
+*.class
+*Parser.java
+*Tokens.java
+.DS_Store

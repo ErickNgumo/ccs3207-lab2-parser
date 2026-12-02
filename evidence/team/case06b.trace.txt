@@ -1,0 +1,18 @@
+Running example from "case06b.expr"
+start  :  _ NUMBER ...
+shift  :  NUMBER _ '^' ...
+reduce :  _ Factor '^' ...
+goto   :  Factor _ '^' ...
+shift  :  Factor '^' _ NUMBER ...
+shift  :  Factor '^' NUMBER _
+reduce :  Factor '^' _ Factor $end
+goto   :  Factor '^' Factor _ $end
+reduce :  Factor '^' _ Power $end
+goto   :  Factor '^' Power _ $end
+reduce :  _ Power $end
+goto   :  Power _ $end
+reduce :  _ Term $end
+goto   :  Term _ $end
+reduce :  _ Expr $end
+goto   :  Expr _ $end
+Accept!

@@ -1,0 +1,26 @@
+// Proposed change under review: division has been moved to the Expr level.
+// This grammar accepts simple division but gives division the wrong precedence.
+%token NUMBER
+%start Expr
+
+%%
+
+// Division is left-associative here, alongside addition and subtraction.
+Expr : Expr '+' Term
+     | Expr '-' Term
+     | Expr '/' Term
+     | Term
+     ;
+
+// Multiplication remains at its original, higher level.
+Term : Term '*' Power
+     | Power
+     ;
+
+Power : Factor '^' Power
+      | Factor
+      ;
+
+Factor : NUMBER
+       | '(' Expr ')'
+       ;

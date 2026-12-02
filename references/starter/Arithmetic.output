@@ -1,0 +1,114 @@
+// Output created by jacc on Wed Nov 18 16:56:04 EAT 2026
+
+state 0 (entry on Expr)
+    $accept : _Expr $end
+
+    NUMBER shift 4
+    '(' shift 5
+    . error
+
+    Expr goto 1
+    Factor goto 2
+    Term goto 3
+
+state 1 (entry on Expr)
+    $accept : Expr_$end
+    Expr : Expr_'+' Term    (1)
+
+    $end accept
+    '+' shift 6
+    . error
+
+state 2 (entry on Factor)
+    Term : Factor_    (4)
+
+    '(' error
+    NUMBER error
+    error error
+    . reduce 4
+
+state 3 (entry on Term)
+    Expr : Term_    (2)
+    Term : Term_'*' Factor    (3)
+
+    '*' shift 7
+    '+' reduce 2
+    $end reduce 2
+    ')' reduce 2
+    . error
+
+state 4 (entry on NUMBER)
+    Factor : NUMBER_    (5)
+
+    '(' error
+    NUMBER error
+    error error
+    . reduce 5
+
+state 5 (entry on '(')
+    Factor : '('_Expr ')'    (6)
+
+    NUMBER shift 4
+    '(' shift 5
+    . error
+
+    Expr goto 8
+    Factor goto 2
+    Term goto 3
+
+state 6 (entry on '+')
+    Expr : Expr '+'_Term    (1)
+
+    NUMBER shift 4
+    '(' shift 5
+    . error
+
+    Factor goto 2
+    Term goto 9
+
+state 7 (entry on '*')
+    Term : Term '*'_Factor    (3)
+
+    NUMBER shift 4
+    '(' shift 5
+    . error
+
+    Factor goto 10
+
+state 8 (entry on Expr)
+    Expr : Expr_'+' Term    (1)
+    Factor : '(' Expr_')'    (6)
+
+    '+' shift 6
+    ')' shift 11
+    . error
+
+state 9 (entry on Term)
+    Expr : Expr '+' Term_    (1)
+    Term : Term_'*' Factor    (3)
+
+    '*' shift 7
+    '+' reduce 1
+    $end reduce 1
+    ')' reduce 1
+    . error
+
+state 10 (entry on Factor)
+    Term : Term '*' Factor_    (3)
+
+    '(' error
+    NUMBER error
+    error error
+    . reduce 3
+
+state 11 (entry on ')')
+    Factor : '(' Expr ')'_    (6)
+
+    '(' error
+    NUMBER error
+    error error
+    . reduce 6
+
+7 terminals, 3 nonterminals;
+6 grammar rules, 12 states;
+0 shift/reduce and 0 reduce/reduce conflicts reported.
